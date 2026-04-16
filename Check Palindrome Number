@@ -1,0 +1,28 @@
+import java.util.Scanner;
+
+public class Palindrome {
+    static void main() {
+        Scanner input = new Scanner(System.in);
+        System.out.print("Enter The Number Here: ");
+        int num = input.nextInt();
+        boolean isPalindrome = isPalindrome(num);
+        if (isPalindrome){
+            System.out.print("Your Number is Palindrome Number");
+        }
+        else {
+            System.out.print("Your Number Is Not a Palindrome Number");
+        }
+    }
+    static boolean isPalindrome(int num){
+        return num == reverse(num);
+    }
+    static int reverse(int num){
+        int i = 0;
+        while (num > 0){
+            int k = num%10;
+            i = i * 10 + k;
+            num/= 10;
+        }
+        return i;
+    }
+}
